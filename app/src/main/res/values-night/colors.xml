@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#7FD1CC</color>
+    <color name="on_primary">#003739</color>
+    <color name="secondary_container">#1E4245</color>
+    <color name="on_secondary_container">#CDE7E2</color>
+    <color name="background">#0C1B1D</color>
+    <color name="on_background">#DDEBE8</color>
+    <color name="on_surface_variant">#A3B8B5</color>
+    <color name="outline">#6F8785</color>
+    <color name="home_background">#132B2E</color>
+    <color name="home_placeholder">#24FFFFFF</color>
+    <color name="home_label">#DDEBE8</color>
+</resources>

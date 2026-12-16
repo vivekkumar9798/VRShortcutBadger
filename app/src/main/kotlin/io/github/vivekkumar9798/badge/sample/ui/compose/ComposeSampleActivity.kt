@@ -12,7 +12,7 @@ class ComposeSampleActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BadgeSampleTheme {
-                BadgeSampleScreen()
+                BadgeSampleScreen(onBack = onBackPressedDispatcher::onBackPressed)
             }
         }
     }

@@ -43,7 +43,7 @@ class SharedCountTest {
         ActivityScenario.launch(XmlSampleActivity::class.java).use { scenario ->
             onView(withId(R.id.addOneButton)).perform(scrollTo(), click())
             onView(withId(R.id.addOneButton)).perform(scrollTo(), click())
-            scenario.onActivity { assertEquals(2, it.findViewById<BadgeView>(R.id.inboxBadge).count) }
+            scenario.onActivity { assertEquals(2, it.findViewById<BadgeView>(R.id.iconBadge).count) }
 
             onView(withId(R.id.composeButton)).perform(scrollTo(), click())
             compose.onNodeWithContentDescription("2 unread").assertIsDisplayed()
@@ -53,7 +53,7 @@ class SharedCountTest {
 
             pressBack()
             onView(withId(R.id.clearButton)).perform(scrollTo(), click())
-            scenario.onActivity { assertEquals(0, it.findViewById<BadgeView>(R.id.inboxBadge).count) }
+            scenario.onActivity { assertEquals(0, it.findViewById<BadgeView>(R.id.iconBadge).count) }
             assertEquals(0, BadgeManager.getCount(context))
         }
     }
@@ -63,7 +63,7 @@ class SharedCountTest {
         BadgeManager.setCount(context, 5)
         ActivityScenario.launch(XmlSampleActivity::class.java).use { scenario ->
             scenario.recreate()
-            scenario.onActivity { assertEquals(5, it.findViewById<BadgeView>(R.id.inboxBadge).count) }
+            scenario.onActivity { assertEquals(5, it.findViewById<BadgeView>(R.id.iconBadge).count) }
         }
     }
 }

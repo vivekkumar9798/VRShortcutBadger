@@ -34,12 +34,14 @@ class BadgeNotifier(private val context: Context) {
             PackageManager.PERMISSION_GRANTED
 
     @SuppressLint("MissingPermission")
-    fun postCurrentCount(): Boolean {
-        if (needsPermission() || !notifications.areNotificationsEnabled()) return false
+    fun postCurrentCount(): NotificationOutcome {
+        if (needsPermission() || !notifications.areNotificationsEnabled()) {
+            return NotificationOutcome.BLOCKED
+        }
         val count = BadgeManager.getCount(context)
         if (count == 0) {
             notifications.cancel(NOTIFICATION_ID)
-            return true
+            return NotificationOutcome.REMOVED
         }
         val openApp = PendingIntent.getActivity(
             context,
@@ -48,14 +50,14 @@ class BadgeNotifier(private val context: Context) {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_inbox)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(R.string.app_name))
             .setContentText(context.resources.getQuantityString(R.plurals.notification_text, count, count))
             .setContentIntent(openApp)
             .setAutoCancel(true)
             .build()
         notifications.notify(NOTIFICATION_ID, BadgeManager.applyToNotification(context, notification))
-        return true
+        return NotificationOutcome.SENT
     }
 
     private companion object {

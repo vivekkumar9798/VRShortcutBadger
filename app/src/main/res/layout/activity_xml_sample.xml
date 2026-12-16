@@ -11,15 +11,17 @@
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:background="@color/home_background"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:title="@string/title_xml" />
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:fillViewport="true"
+        android:clipToPadding="false"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,84 +29,95 @@
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="24dp">
+            android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/inboxIcon"
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_marginTop="24dp"
-                android:contentDescription="@string/inbox"
-                android:src="@drawable/ic_inbox"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <io.github.vivekkumar9798.badge.xml.BadgeView
-                android:id="@+id/inboxBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                app:cbFollowSavedCount="true"
-                app:cbTextSize="14sp"
-                app:layout_constraintBottom_toTopOf="@id/inboxIcon"
-                app:layout_constraintEnd_toEndOf="@id/inboxIcon"
-                app:layout_constraintStart_toEndOf="@id/inboxIcon"
-                app:layout_constraintTop_toTopOf="@id/inboxIcon" />
-
-            <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/launcherText"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/homePreview"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:gravity="center"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:background="@color/home_background"
+                android:paddingTop="32dp"
+                android:paddingBottom="28dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/inboxIcon"
-                tools:text="@string/launcher_notification_only" />
+                app:layout_constraintTop_toTopOf="parent">
 
-            <com.google.android.material.textview.MaterialTextView
-                android:id="@+id/resultText"
+                <include layout="@layout/view_home_preview" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/controls"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:accessibilityLiveRegion="polite"
-                android:gravity="center"
-                android:text="@string/result_none"
-                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:paddingHorizontal="24dp"
+                android:paddingBottom="24dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/launcherText" />
+                app:layout_constraintTop_toBottomOf="@id/homePreview"
+                app:layout_constraintWidth_max="480dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/removeOneButton"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginTop="28dp"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                app:icon="@drawable/ic_remove"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                android:contentDescription="@string/remove_one"
+                app:layout_constraintEnd_toStartOf="@id/countText"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/countText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="@string/remove_one"
+                android:gravity="center"
+                android:importantForAccessibility="no"
+                android:maxLines="1"
+                android:textAppearance="?attr/textAppearanceDisplayMedium"
+                android:textColor="?attr/colorOnSurface"
+                app:layout_constraintBottom_toBottomOf="@id/addOneButton"
                 app:layout_constraintEnd_toStartOf="@id/addOneButton"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/resultText" />
+                app:layout_constraintStart_toEndOf="@id/removeOneButton"
+                app:layout_constraintTop_toTopOf="@id/addOneButton"
+                tools:text="3" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/addOneButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:text="@string/add_one"
+                style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginTop="28dp"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                app:icon="@drawable/ic_add"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                android:contentDescription="@string/add_one"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/removeOneButton"
-                app:layout_constraintTop_toTopOf="@id/removeOneButton" />
+                app:layout_constraintStart_toEndOf="@id/countText"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/clearButton"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:minHeight="56dp"
+                android:layout_marginTop="20dp"
                 android:text="@string/clear"
                 app:layout_constraintEnd_toStartOf="@id/addHundredButton"
                 app:layout_constraintStart_toStartOf="parent"
@@ -115,33 +128,73 @@
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:layout_marginStart="12dp"
                 android:text="@string/add_hundred"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/clearButton"
                 app:layout_constraintTop_toTopOf="@id/clearButton" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/notificationButton"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/resultText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/post_notification"
+                android:layout_marginTop="24dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/result_none"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/clearButton" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/launcherText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/resultText"
+                tools:text="@string/launcher_notification_only" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/notificationButton"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/post_notification"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/launcherText" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/settingsButton"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="56dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/badge_settings"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/notificationButton" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/composeButton"
                 style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:layout_marginTop="4dp"
                 android:text="@string/open_compose"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/notificationButton" />
+                app:layout_constraintTop_toBottomOf="@id/settingsButton" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
