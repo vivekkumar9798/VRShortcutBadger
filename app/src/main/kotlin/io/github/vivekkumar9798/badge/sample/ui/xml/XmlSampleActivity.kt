@@ -16,7 +16,6 @@ import io.github.vivekkumar9798.badge.listener.BadgeCountListener
 import io.github.vivekkumar9798.badge.listener.BadgeResultCallback
 import io.github.vivekkumar9798.badge.sample.databinding.ActivityXmlSampleBinding
 import io.github.vivekkumar9798.badge.sample.notification.BadgeNotifier
-import io.github.vivekkumar9798.badge.sample.settings.BadgeSettings
 import io.github.vivekkumar9798.badge.sample.text.toMessage
 import io.github.vivekkumar9798.badge.sample.ui.compose.ComposeSampleActivity
 import java.text.NumberFormat
@@ -64,7 +63,7 @@ class XmlSampleActivity : AppCompatActivity() {
         addHundredButton.setOnClickListener { BadgeManager.incrementAsync(it.context, 100, showResult) }
         clearButton.setOnClickListener { BadgeManager.clearAsync(it.context, showResult) }
         notificationButton.setOnClickListener { requestPermissionAndPost() }
-        settingsButton.setOnClickListener { BadgeSettings.open(it.context) }
+        settingsButton.setOnClickListener { BadgeManager.openSettings(it.context) }
         composeButton.setOnClickListener { startActivity(Intent(it.context, ComposeSampleActivity::class.java)) }
     }
 
@@ -77,7 +76,7 @@ class XmlSampleActivity : AppCompatActivity() {
     }
 
     private fun postNotification() {
-        Snackbar.make(binding.root, notifier.postCurrentCount().toMessage(this), Snackbar.LENGTH_LONG).show()
+        notifier.send { if (!isDestroyed) Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show() }
     }
 
     private fun applyWindowInsets() {

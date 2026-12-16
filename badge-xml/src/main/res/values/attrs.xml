@@ -9,5 +9,6 @@
         <attr name="cbDotOnly" format="boolean" />
         <attr name="cbHideWhenZero" format="boolean" />
         <attr name="cbFollowSavedCount" format="boolean" />
+        <attr name="cbSavedCountSource" format="string" />
     </declare-styleable>
 </resources>

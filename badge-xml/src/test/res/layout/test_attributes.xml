@@ -7,6 +7,7 @@
     app:cbCount="12"
     app:cbDotOnly="true"
     app:cbFollowSavedCount="true"
+    app:cbSavedCountSource="chat"
     app:cbHideWhenZero="false"
     app:cbMaxCount="9"
     app:cbTextColor="#FF000000" />

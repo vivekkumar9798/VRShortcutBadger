@@ -49,6 +49,7 @@ class BadgeViewTest {
         assertTrue(view.isDotOnly)
         assertFalse(view.isHiddenWhenZero)
         assertTrue(view.isFollowingSavedCount)
+        assertEquals("chat", view.savedCountSource)
     }
 
     @Test
@@ -122,5 +123,22 @@ class BadgeViewTest {
         badge.setCountAndUpdateLauncher(6)
         assertEquals(6, badge.count)
         assertEquals(6, BadgeManager.getCount(activity))
+    }
+
+    @Test
+    fun followsOneSource() {
+        BadgeManager.setCount(activity, 3, "chat")
+        BadgeManager.setCount(activity, 2, "orders")
+        badge.savedCountSource = "chat"
+        badge.isFollowingSavedCount = true
+        activity.setContentView(badge)
+        assertEquals(3, badge.count)
+        BadgeManager.increment(activity, source = "orders")
+        assertEquals(3, badge.count)
+        badge.setCountAndUpdateLauncher(1)
+        assertEquals(1, BadgeManager.getCount(activity, "chat"))
+        assertEquals(4, BadgeManager.getCount(activity))
+        badge.savedCountSource = null
+        assertEquals(4, badge.count)
     }
 }

@@ -18,15 +18,15 @@
     <string name="result_none">Change the count, then check the app icon.</string>
     <string name="result_applied">The launcher accepted the count.</string>
     <string name="result_sent">Count sent. This launcher does not confirm it, so check the icon.</string>
+    <string name="result_on_notification">The count is on the notification.</string>
     <string name="result_notification_only">Send a notification to show this count on the icon.</string>
     <string name="result_unsupported">This count only shows inside the app.</string>
     <string name="result_failed">The launcher returned an error: %1$s</string>
     <string name="notification_sent">Notification sent. If the icon shows no badge, turn it on in Badge settings.</string>
     <string name="notification_removed">The count is 0, so the notification was removed.</string>
-    <string name="notifications_blocked">Notifications are off for this app. Turn them on in Badge settings.</string>
+    <string name="blocker_notifications">Notifications are off for this app. Turn them on in Badge settings.</string>
+    <string name="blocker_channel">The Messages category is off. Turn it on in Badge settings.</string>
+    <string name="blocker_badge">Badges are off for Messages. Turn them on in Badge settings.</string>
     <string name="channel_name">Messages</string>
-    <plurals name="notification_text">
-        <item quantity="one">You have %1$d unread message</item>
-        <item quantity="other">You have %1$d unread messages</item>
-    </plurals>
+    <string name="notification_text">You have unread messages</string>
 </resources>

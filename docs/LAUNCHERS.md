@@ -29,7 +29,8 @@ Tested on a realme RMX3943 with Android 16:
 
 - A count sent directly was ignored without an error, and no badge appeared.
 - The count on a notification appeared as a number on the icon, and went away with the notification.
-- "App icon badges" was off for the newly installed app. Until the user turns it on in Settings, under the app's notifications, no badge appears.
+- "App icon badges" was off for the newly installed app. Until the user turns it on in Settings, under the app's notifications, no badge appears. Android does not report this switch to apps, so `findBlocker` cannot detect it. `openSettings` opens the right page.
+- A fallback notification showed the count as a number on the icon, and later updates changed it without another alert.
 
 OPPO and OnePlus phones use the same service, but have not been tested.
 

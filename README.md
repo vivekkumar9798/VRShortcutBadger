@@ -13,6 +13,7 @@
   <a href="#xml">XML</a> |
   <a href="#compose">Compose</a> |
   <a href="#badge-from-a-notification">Notifications</a> |
+  <a href="#separate-counts">Separate counts</a> |
   <a href="#good-to-know">Good to know</a>
 </p>
 
@@ -43,9 +44,9 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-core:1.0.0")
-    implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-xml:1.0.0")
-    implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-compose:1.0.0")
+    implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-core:1.1.0")
+    implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-xml:1.1.0")
+    implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-compose:1.1.0")
 }
 ```
 
@@ -61,9 +62,9 @@ BadgeManager.setCountAsync(context, 5)
 
 | Module | Use it for | AAR size | Kotlin | compileSdk |
 |---|---|---|---|---|
-| `badge-core` | The launcher icon. Needs only the Kotlin standard library | 73 KB | 2.1+ | 34+ |
-| `badge-xml` | `BadgeView` in your layouts | 9 KB | 2.1+ | 34+ |
-| `badge-compose` | `CountBadge` and `rememberBadgeState()` | 16 KB | One that supports Compose BOM 2026.12.00 | 37.1+ |
+| `badge-core` | The launcher icon. Needs only the Kotlin standard library | 96 KB | 2.1+ | 34+ |
+| `badge-xml` | `BadgeView` in your layouts | 10 KB | 2.1+ | 34+ |
+| `badge-compose` | `CountBadge` and `rememberBadgeState()` | 18 KB | One that supports Compose BOM 2026.12.00 | 37.1+ |
 
 ## Which launchers work
 
@@ -88,7 +89,9 @@ flowchart LR
     D -->|Direct count| E[Applied or Sent]
     D -->|Notifications only| F[NotificationOnly]
     D -->|Nothing known| G[Unsupported]
-    F --> H[Put the count on a notification]
+    F --> H{Fallback notification given?}
+    H -->|Yes| I[Posted with the count]
+    H -->|No| J[Your app decides]
 ```
 
 ## Launcher icon
@@ -117,7 +120,7 @@ BadgeManager.setCountAsync(context, 5) { result ->
     when (result) {
         is BadgeResult.Applied -> Unit
         is BadgeResult.Sent -> Unit
-        is BadgeResult.NotificationOnly -> postNotificationWithCount()
+        is BadgeResult.NotificationOnly -> Log.i("Badge", "Needs a notification")
         is BadgeResult.Unsupported -> Log.i("Badge", "Not supported: ${result.reason}")
         is BadgeResult.Failed -> Log.w("Badge", "Failed", result.cause)
     }
@@ -138,33 +141,68 @@ BadgeManager.setCountAsync(context, 5) { result ->
 
 ## Badge from a notification
 
-For Pixel, Xiaomi, realme and other launchers that need a notification, add the saved count to yours:
+Pixel, Xiaomi, realme and some other launchers show a badge only for a notification. Pass one, and the library posts it when the launcher does not take the count:
 
 ```kotlin
-val notification = NotificationCompat.Builder(context, channelId)
+val notification = NotificationCompat.Builder(context, "messages")
     .setSmallIcon(R.drawable.ic_message)
     .setContentTitle("New message")
     .build()
 
-if (
-    Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-    PackageManager.PERMISSION_GRANTED
-) {
-    NotificationManagerCompat.from(context)
-        .notify(1, BadgeManager.applyToNotification(context, notification))
+BadgeManager.incrementAsync(
+    context,
+    fallbackNotification = BadgeNotification(id = 1, notification = notification),
+)
+```
+
+- **Launcher takes the count:** the notification is not posted.
+- **Launcher needs a notification:** it is posted with the count, and the result is `Sent("notification")`.
+- **Later updates** change its number without another sound. At 0 it is removed. If the user dismissed it, it stays away until you pass a new one.
+- **Something blocks it:** nothing is posted and you get the launcher's own result. Find the reason as shown below.
+
+Android 13 and newer need this permission. Add it to your manifest and ask the user for it first:
+
+```xml
+<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+```
+
+> [!NOTE]
+> If your app shows the notification on every phone anyway, post it yourself and add the count with `BadgeManager.applyToNotification(context, notification)`. Launchers add up the numbers of all your notifications, so put the total on only one of them.
+
+### Find out why there is no badge
+
+```kotlin
+when (BadgeManager.findBlocker(context, channelId = "messages")) {
+    BadgeBlocker.PERMISSION_MISSING -> askForNotificationPermission()
+    BadgeBlocker.NOTIFICATIONS_OFF,
+    BadgeBlocker.CHANNEL_OFF,
+    BadgeBlocker.CHANNEL_BADGE_OFF -> BadgeManager.openSettings(context)
+    BadgeBlocker.CHANNEL_MISSING -> createChannel()
+    null -> Unit
 }
 ```
 
-- The channel must allow badges: `setShowBadge(true)`.
-- Android 13 and newer need the `POST_NOTIFICATIONS` permission. Add it to your manifest and ask the user for it before you post:
+`findBlocker` covers what Android reports to apps. Some phones have one more switch that apps cannot read, such as "App icon badges" on realme. `openSettings` opens the page where the user can turn it on.
 
-  ```xml
-  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-  ```
+## Separate counts
 
-- Launchers add up the numbers of all your notifications, so put the total on only one of them.
-- Some launchers, including Pixel, show a dot instead of a number.
+Give each part of your app its own count. The icon shows the total:
+
+```kotlin
+BadgeManager.setCountAsync(context, 3, source = "chat")
+BadgeManager.setCountAsync(context, 2, source = "orders")
+BadgeManager.clearAsync(context, source = "chat")
+
+val chat = BadgeManager.getCount(context, source = "chat")
+val total = BadgeManager.getCount(context)
+```
+
+| Without a source | Effect |
+|---|---|
+| `setCount`, `clear` | Replace the whole badge, including all sources |
+| `increment`, `decrement` | Change only the part that has no source |
+
+Show one source in XML with `app:cbSavedCountSource="chat"`, and in Compose with `rememberBadgeState("chat")`.
 
 ## XML
 
@@ -217,6 +255,7 @@ if (
 | `cbDotOnly` | false | A small dot without a number |
 | `cbHideWhenZero` | true | Takes no space while the count is 0 |
 | `cbFollowSavedCount` | false | Follows the saved count |
+| `cbSavedCountSource` | none | Follows only this source instead of the total |
 
 </details>
 

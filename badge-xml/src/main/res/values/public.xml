@@ -8,4 +8,5 @@
     <public name="cbDotOnly" type="attr" />
     <public name="cbHideWhenZero" type="attr" />
     <public name="cbFollowSavedCount" type="attr" />
+    <public name="cbSavedCountSource" type="attr" />
 </resources>

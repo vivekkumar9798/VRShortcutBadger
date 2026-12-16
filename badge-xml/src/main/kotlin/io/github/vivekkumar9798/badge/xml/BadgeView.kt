@@ -32,7 +32,7 @@ public class BadgeView @JvmOverloads constructor(
     private val textPaddingHorizontal = toPixels(TypedValue.COMPLEX_UNIT_DIP, 5f)
     private val textPaddingVertical = toPixels(TypedValue.COMPLEX_UNIT_DIP, 2f)
     private val dotSize = toPixels(TypedValue.COMPLEX_UNIT_DIP, 8f)
-    private val savedCountListener = BadgeCountListener { count = it }
+    private val savedCountListener = BadgeCountListener { count = savedCount() }
 
     public var count: Int = 0
         set(value) = change(field, value.coerceAtLeast(0)) { field = it }
@@ -51,6 +51,13 @@ public class BadgeView @JvmOverloads constructor(
             if (field == value) return
             field = value
             if (isAttachedToWindow) if (value) startFollowing() else stopFollowing()
+        }
+
+    public var savedCountSource: String? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            if (isFollowingSavedCount && isAttachedToWindow && !isInEditMode) count = savedCount()
         }
 
     public var badgeColor: Int
@@ -87,6 +94,7 @@ public class BadgeView @JvmOverloads constructor(
             badgeTextSize = values.getDimension(R.styleable.BadgeView_cbTextSize, badgeTextSize)
             isDotOnly = values.getBoolean(R.styleable.BadgeView_cbDotOnly, false)
             isHiddenWhenZero = values.getBoolean(R.styleable.BadgeView_cbHideWhenZero, true)
+            savedCountSource = values.getString(R.styleable.BadgeView_cbSavedCountSource)
             isFollowingSavedCount = values.getBoolean(R.styleable.BadgeView_cbFollowSavedCount, false)
         } finally {
             values.recycle()
@@ -95,7 +103,12 @@ public class BadgeView @JvmOverloads constructor(
 
     public fun setCountAndUpdateLauncher(count: Int, callback: BadgeResultCallback? = null) {
         this.count = count
-        BadgeManager.setCountAsync(context, count, callback)
+        val source = savedCountSource
+        if (source == null) {
+            BadgeManager.setCountAsync(context, count, callback)
+        } else {
+            BadgeManager.setCountAsync(context, count, source, callback)
+        }
     }
 
     override fun onAttachedToWindow() {
@@ -158,8 +171,11 @@ public class BadgeView @JvmOverloads constructor(
     private fun startFollowing() {
         if (isInEditMode) return
         BadgeManager.addCountListener(savedCountListener)
-        count = BadgeManager.getCount(context)
+        count = savedCount()
     }
+
+    private fun savedCount(): Int =
+        savedCountSource?.let { BadgeManager.getCount(context, it) } ?: BadgeManager.getCount(context)
 
     private fun stopFollowing() = BadgeManager.removeCountListener(savedCountListener)
 

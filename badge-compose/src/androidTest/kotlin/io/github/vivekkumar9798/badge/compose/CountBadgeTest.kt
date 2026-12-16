@@ -95,4 +95,27 @@ class CountBadgeTest {
         compose.runOnIdle { state.clear() }
         compose.onNodeWithContentDescription("2 unread").assertDoesNotExist()
     }
+
+    @Test
+    fun stateCanFollowOneSource() {
+        lateinit var chat: BadgeState
+        lateinit var total: BadgeState
+        compose.setContent {
+            chat = rememberBadgeState("chat")
+            total = rememberBadgeState()
+        }
+        BadgeManager.setCount(context, 2, "orders")
+        compose.runOnIdle { chat.increment(3) }
+        compose.runOnIdle {
+            check(chat.count == 3)
+            check(total.count == 5)
+            chat.decrement()
+            check(BadgeManager.getCount(context, "chat") == 2)
+            chat.clear()
+        }
+        compose.runOnIdle {
+            check(chat.count == 0)
+            check(total.count == 2)
+        }
+    }
 }

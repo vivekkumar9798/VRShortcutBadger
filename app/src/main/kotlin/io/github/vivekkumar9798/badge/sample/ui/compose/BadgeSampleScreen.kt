@@ -44,7 +44,6 @@ import io.github.vivekkumar9798.badge.BadgeManager
 import io.github.vivekkumar9798.badge.compose.state.rememberBadgeState
 import io.github.vivekkumar9798.badge.sample.R
 import io.github.vivekkumar9798.badge.sample.notification.BadgeNotifier
-import io.github.vivekkumar9798.badge.sample.settings.BadgeSettings
 import io.github.vivekkumar9798.badge.sample.text.toMessage
 import io.github.vivekkumar9798.badge.sample.ui.compose.component.CountControls
 import io.github.vivekkumar9798.badge.sample.ui.compose.component.HomePreview
@@ -61,8 +60,7 @@ fun BadgeSampleScreen(onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
 
     fun postNotification() {
-        val message = notifier.postCurrentCount().toMessage(context)
-        scope.launch { snackbar.showSnackbar(message) }
+        notifier.send { scope.launch { snackbar.showSnackbar(it) } }
     }
 
     val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
@@ -131,7 +129,7 @@ fun BadgeSampleScreen(onBack: () -> Unit) {
                         Text(stringResource(R.string.post_notification))
                     }
                     OutlinedButton(
-                        onClick = { BadgeSettings.open(context) },
+                        onClick = { BadgeManager.openSettings(context) },
                         modifier = wide,
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
