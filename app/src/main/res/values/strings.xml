@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Badge Sample</string>
+    <string name="title_xml">XML badge</string>
+    <string name="title_compose">Compose badge</string>
+    <string name="inbox">Inbox</string>
+    <string name="add_one">Add 1</string>
+    <string name="remove_one">Remove 1</string>
+    <string name="add_hundred">Add 100</string>
+    <string name="clear">Clear</string>
+    <string name="post_notification">Post notification with count</string>
+    <string name="open_compose">Open Compose screen</string>
+    <string name="launcher_direct">Launcher: %1$s\nTakes counts directly (%2$s)</string>
+    <string name="launcher_notification_only">Launcher: %1$s\nShows badges from notifications only</string>
+    <string name="launcher_unsupported">Launcher: %1$s\nNo known way to show a badge</string>
+    <string name="launcher_none">none</string>
+    <string name="result_none">Change the count to see the result</string>
+    <string name="result_applied">Last result: the launcher accepted the count</string>
+    <string name="result_sent">Last result: sent, the launcher does not confirm</string>
+    <string name="result_notification_only">Last result: post a notification to show a badge</string>
+    <string name="result_unsupported">Last result: not supported (%1$s)</string>
+    <string name="result_failed">Last result: failed (%1$s)</string>
+    <string name="notifications_blocked">Allow notifications in Settings to post one</string>
+    <string name="channel_name">Messages</string>
+    <plurals name="notification_text">
+        <item quantity="one">You have %1$d unread message</item>
+        <item quantity="other">You have %1$d unread messages</item>
+    </plurals>
+</resources>

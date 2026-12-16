@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<io.github.vivekkumar9798.badge.xml.BadgeView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:cbColor="#FF00FF00"
+    app:cbCount="12"
+    app:cbDotOnly="true"
+    app:cbFollowSavedCount="true"
+    app:cbHideWhenZero="false"
+    app:cbMaxCount="9"
+    app:cbTextColor="#FF000000" />

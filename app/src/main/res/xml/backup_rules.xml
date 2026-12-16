@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="io.github.vivekkumar9798.badge.xml" />
+</full-backup-content>

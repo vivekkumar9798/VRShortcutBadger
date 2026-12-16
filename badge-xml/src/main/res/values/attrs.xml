@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="BadgeView">
+        <attr name="cbCount" format="integer" />
+        <attr name="cbMaxCount" format="integer" />
+        <attr name="cbColor" format="color" />
+        <attr name="cbTextColor" format="color" />
+        <attr name="cbTextSize" format="dimension" />
+        <attr name="cbDotOnly" format="boolean" />
+        <attr name="cbHideWhenZero" format="boolean" />
+        <attr name="cbFollowSavedCount" format="boolean" />
+    </declare-styleable>
+</resources>

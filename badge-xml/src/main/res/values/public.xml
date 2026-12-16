@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <public name="cbCount" type="attr" />
+    <public name="cbMaxCount" type="attr" />
+    <public name="cbColor" type="attr" />
+    <public name="cbTextColor" type="attr" />
+    <public name="cbTextSize" type="attr" />
+    <public name="cbDotOnly" type="attr" />
+    <public name="cbHideWhenZero" type="attr" />
+    <public name="cbFollowSavedCount" type="attr" />
+</resources>

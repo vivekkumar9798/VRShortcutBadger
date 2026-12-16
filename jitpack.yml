@@ -1,0 +1,4 @@
+jdk:
+  - openjdk21
+install:
+  - ./gradlew :badge-core:publishReleasePublicationToMavenLocal :badge-xml:publishReleasePublicationToMavenLocal :badge-compose:publishReleasePublicationToMavenLocal
