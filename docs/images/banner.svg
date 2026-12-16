@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="VRShortcutBadger: an app icon whose unread badge counts 1, 2, 3, 99+">
+<style>
+text{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.b{opacity:0}
+.b3{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.b{opacity:0;animation:show 8s infinite both}
+.b2{animation-delay:1.6s}
+.b3{animation-delay:3.2s}
+.b4{animation-delay:4.8s}
+}
+@keyframes show{0%{opacity:0;transform:scale(.5)}2.5%{opacity:1;transform:scale(1.18)}5%,19.9%{opacity:1;transform:scale(1)}20%,100%{opacity:0;transform:scale(1)}}
+</style>
+<defs><clipPath id="c"><rect width="1200" height="360" rx="24"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="1200" height="360" fill="#C6E0D7"/>
+<g fill="#fff" fill-opacity=".45" transform="translate(18)"><rect x="700" y="-6" width="84" height="84" rx="24"/><rect x="836" y="-6" width="84" height="84" rx="24"/><rect x="972" y="-6" width="84" height="84" rx="24"/><rect x="1108" y="-6" width="84" height="84" rx="24"/><rect x="700" y="138" width="84" height="84" rx="24"/><rect x="1108" y="138" width="84" height="84" rx="24"/><rect x="700" y="282" width="84" height="84" rx="24"/><rect x="836" y="282" width="84" height="84" rx="24"/><rect x="972" y="282" width="84" height="84" rx="24"/><rect x="1108" y="282" width="84" height="84" rx="24"/></g>
+<text x="64" y="168" font-size="58" font-weight="700" fill="#0B4F55" letter-spacing="-1">VRShortcutBadger</text>
+<text x="66" y="218" font-size="27" fill="#24494B">Unread counts on your app icon,</text>
+<text x="66" y="254" font-size="27" fill="#24494B">in XML and in Jetpack Compose</text>
+<g transform="translate(864 80) scale(3.03) translate(-21 -21)">
+<rect x="21" y="21" width="66" height="66" rx="17" fill="#0B4F55"/>
+<path fill="#E3F3EC" d="M41,38H56.04A13,13 0,0 0,70 51.96V67A11,11 0,0 1,59 78H41A11,11 0,0 1,30 67V49A11,11 0,0 1,41 38Z"/>
+<g stroke="#0B4F55" stroke-width="3.2" stroke-linecap="round"><path d="M41,54V70"/><path d="M47,54V70"/><path d="M53,54V70"/><path d="M59,54V70"/><path d="M36.5,67.5L63.5,56.5"/></g>
+<circle cx="69" cy="39" r="9" fill="#F7A823"/>
+</g>
+<g transform="translate(1058 88)"><g class="b b1"><rect x="-27.0" y="-27" width="54" height="54" rx="27" fill="#B3261E"/><text y="11" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">1</text></g><g class="b b2"><rect x="-27.0" y="-27" width="54" height="54" rx="27" fill="#B3261E"/><text y="11" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">2</text></g><g class="b b3"><rect x="-27.0" y="-27" width="54" height="54" rx="27" fill="#B3261E"/><text y="11" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">3</text></g><g class="b b4"><rect x="-44.0" y="-27" width="88" height="54" rx="27" fill="#B3261E"/><text y="11" text-anchor="middle" font-size="32" font-weight="700" fill="#fff">99+</text></g></g>
+</g>
+</svg>

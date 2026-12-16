@@ -1,33 +1,35 @@
-# VRShortcutBadger
+<p align="center"><img src="docs/images/banner.svg" width="100%" alt="VRShortcutBadger: an app icon whose unread badge counts 1, 2, 3, 99+" /></p>
 
-Unread counts for Android: on the launcher icon, in XML layouts and in Jetpack Compose. Written in Kotlin, for Android 7 (API 24) and newer.
+<p align="center">
+  <a href="https://jitpack.io/#vivekkumar9798/VRShortcutBadger"><img src="https://jitpack.io/v/vivekkumar9798/VRShortcutBadger.svg" alt="Latest version on JitPack" /></a>
+  <img src="https://img.shields.io/badge/Android-7%2B-0B5A60" alt="Android 7 and newer" />
+  <img src="https://img.shields.io/badge/Kotlin-2.1%2B-0B5A60" alt="Kotlin 2.1 and newer" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-0B5A60" alt="Apache 2.0 license" /></a>
+</p>
 
-| Module | What it gives you | Dependencies |
-|---|---|---|
-| `badge-core` | `BadgeManager`: saves the count and sends it to the launcher | Kotlin standard library only |
-| `badge-xml` | `BadgeView`: a count badge for ConstraintLayout | `badge-core` |
-| `badge-compose` | `CountBadge` and `rememberBadgeState()` | `badge-core`, Compose Foundation |
+<p align="center">
+  <a href="#quick-start">Quick start</a> |
+  <a href="#which-launchers-work">Launchers</a> |
+  <a href="#xml">XML</a> |
+  <a href="#compose">Compose</a> |
+  <a href="#badge-from-a-notification">Notifications</a> |
+  <a href="#good-to-know">Good to know</a>
+</p>
 
-<p align="center"><img src="docs/screenshots/demo.gif" width="280" alt="Changing the count in the XML sample, sending a notification, then seeing the same count in the Compose sample" /></p>
+Save one unread count and show it everywhere: on the launcher icon, in XML layouts and in Jetpack Compose. When a phone cannot show the badge, the library tells you why.
 
-| XML | Compose | Dark theme |
-|:---:|:---:|:---:|
-| <img src="docs/screenshots/xml.png" width="220" alt="XML sample with a count of 3 on the app icon" /> | <img src="docs/screenshots/compose.png" width="220" alt="Compose sample showing the same count" /> | <img src="docs/screenshots/dark.png" width="220" alt="Compose sample in the dark theme" /> |
+## See it in action
 
-## What launchers allow
+| XML | Compose | Dark theme | On a realme phone |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/xml.gif" width="170" alt="Tapping plus three times in the XML sample, then sending a notification" /> | <img src="docs/screenshots/compose.gif" width="170" alt="Adding 100 in the Compose sample shows 99+, and Clear removes the badge" /> | <img src="docs/screenshots/dark.png" width="170" alt="Compose sample in the dark theme" /> | <img src="docs/screenshots/realme.png" width="130" alt="The sample app icon on a realme launcher with a badge showing 4" /> |
+| Add to the count, then send a notification | Counts above 99 show as 99+ | The sample follows the system theme | The launcher's own badge, from a notification |
 
-Android has no public API for putting a number on an app icon. Each launcher decides.
+## Quick start
 
-- **Some launchers take a count directly.** This library supports the ones in [docs/LAUNCHERS.md](docs/LAUNCHERS.md).
-- **Others, including Pixel, only show badges for notifications,** and often a dot instead of a number. For these, put the count on your notification as shown below.
-- **The rest show nothing.**
-
-Every update returns a result that says which of these happened.
-
-## Install
+**1. Add JitPack** to `settings.gradle.kts`:
 
 ```kotlin
-// settings.gradle.kts
 dependencyResolutionManagement {
     repositories {
         google()
@@ -35,8 +37,11 @@ dependencyResolutionManagement {
         maven("https://jitpack.io")
     }
 }
+```
 
-// app/build.gradle.kts
+**2. Add the module you need** to `app/build.gradle.kts`:
+
+```kotlin
 dependencies {
     implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-core:1.0.0")
     implementation("com.github.vivekkumar9798.VRShortcutBadger:badge-xml:1.0.0")
@@ -44,12 +49,47 @@ dependencies {
 }
 ```
 
-`badge-xml` and `badge-compose` already include `badge-core`, so add only what you use.
+**3. Set the count:**
 
-| Module | Kotlin | compileSdk |
-|---|---|---|
-| `badge-core`, `badge-xml` | 2.1 or newer | 34 or newer |
-| `badge-compose` | a version that supports Compose BOM 2026.12.00 | 37.1 or newer, required by that Compose version |
+```kotlin
+BadgeManager.setCountAsync(context, 5)
+```
+
+### Pick a module
+
+`badge-xml` and `badge-compose` already include `badge-core`.
+
+| Module | Use it for | AAR size | Kotlin | compileSdk |
+|---|---|---|---|---|
+| `badge-core` | The launcher icon. Needs only the Kotlin standard library | 73 KB | 2.1+ | 34+ |
+| `badge-xml` | `BadgeView` in your layouts | 9 KB | 2.1+ | 34+ |
+| `badge-compose` | `CountBadge` and `rememberBadgeState()` | 16 KB | One that supports Compose BOM 2026.12.00 | 37.1+ |
+
+## Which launchers work
+
+Android has no public API for putting a number on an app icon, so each launcher decides.
+
+| | Launchers |
+|---|---|
+| **Take a count directly** | Samsung, Huawei, Honor, vivo, Sony, ASUS, HTC, ZUK, ZTE, Nova (with its notifier app), Apex, ADW, Yandex, EverythingMe, KISS, LaunchTime, LG |
+| **Need a notification** | Pixel, AOSP Launcher3, Xiaomi, realme. OPPO and OnePlus are expected to behave like realme |
+| **Show nothing** | Launchers without a known badge service |
+
+> [!IMPORTANT]
+> realme is the only manufacturer launcher tested on a real phone so far. The others are checked against simulated launchers. See [docs/LAUNCHERS.md](docs/LAUNCHERS.md) for the details, and test the phones that matter to you.
+
+This is what happens on every update:
+
+```mermaid
+flowchart LR
+    A["setCountAsync(5)"] --> B[Save the count]
+    B --> C[BadgeView and Compose update]
+    B --> D{What does the home app support?}
+    D -->|Direct count| E[Applied or Sent]
+    D -->|Notifications only| F[NotificationOnly]
+    D -->|Nothing known| G[Unsupported]
+    F --> H[Put the count on a notification]
+```
 
 ## Launcher icon
 
@@ -62,20 +102,15 @@ BadgeManager.clearAsync(context)
 val count = BadgeManager.getCount(context)
 ```
 
-Some launchers are slow to answer, so use the `Async` functions on the main thread. On a background thread you can use `setCount`, `increment`, `decrement`, `clear` and `refresh`, which return the result directly.
+Some launchers are slow to answer, so use the `Async` functions on the main thread. On a background thread, `setCount`, `increment`, `decrement`, `clear` and `refresh` return the result directly.
 
-Launchers can forget a count after a restart, an app update or a change of home app. Send it again when your app starts:
+> [!TIP]
+> Launchers can forget a count after a restart, an app update or a change of home app. Call `BadgeManager.refreshAsync(this)` in `Application.onCreate` to send it again.
 
-```kotlin
-class MyApplication : Application() {
-    override fun onCreate() {
-        super.onCreate()
-        BadgeManager.refreshAsync(this)
-    }
-}
-```
+<details>
+<summary><b>Handle the result</b></summary>
 
-### Results
+<br>
 
 ```kotlin
 BadgeManager.setCountAsync(context, 5) { result ->
@@ -99,7 +134,11 @@ BadgeManager.setCountAsync(context, 5) { result ->
 
 `BadgeManager.checkSupport(context)` tells you what to expect without changing the badge. Some launchers ignore counts from apps they have not approved, which only shows in the result of an update.
 
-### Count on a notification
+</details>
+
+## Badge from a notification
+
+For Pixel, Xiaomi, realme and other launchers that need a notification, add the saved count to yours:
 
 ```kotlin
 val notification = NotificationCompat.Builder(context, channelId)
@@ -110,7 +149,10 @@ val notification = NotificationCompat.Builder(context, channelId)
 notificationManager.notify(1, BadgeManager.applyToNotification(context, notification))
 ```
 
-The notification channel must allow badges (`setShowBadge(true)`), and Android 13 and newer need the `POST_NOTIFICATIONS` permission. Launchers add up the numbers of all your notifications, so put the total on only one of them.
+- The channel must allow badges: `setShowBadge(true)`.
+- Android 13 and newer need the `POST_NOTIFICATIONS` permission.
+- Launchers add up the numbers of all your notifications, so put the total on only one of them.
+- Some launchers, including Pixel, show a dot instead of a number.
 
 ## XML
 
@@ -125,23 +167,34 @@ The notification channel must allow badges (`setShowBadge(true)`), and Android 1
         android:id="@+id/bell"
         android:layout_width="32dp"
         android:layout_height="32dp"
+        android:layout_margin="12dp"
         android:contentDescription="@string/notifications"
         android:src="@drawable/ic_bell"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <io.github.vivekkumar9798.badge.xml.BadgeView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:translationX="6dp"
+        android:translationY="-6dp"
         app:cbFollowSavedCount="true"
-        app:layout_constraintBottom_toTopOf="@id/bell"
         app:layout_constraintEnd_toEndOf="@id/bell"
-        app:layout_constraintStart_toEndOf="@id/bell"
         app:layout_constraintTop_toTopOf="@id/bell" />
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
-With `cbFollowSavedCount`, the badge always shows the same count as the launcher icon. Without it, set the count yourself with `badgeView.count = 3`, or update both with `badgeView.setCountAndUpdateLauncher(3)`.
+| You want | Do this |
+|---|---|
+| The same count as the launcher icon | `app:cbFollowSavedCount="true"` |
+| A count only for this view | `badgeView.count = 3` |
+| To set the view and the launcher together | `badgeView.setCountAndUpdateLauncher(3)` |
+
+<details>
+<summary><b>All XML attributes</b></summary>
+
+<br>
 
 | Attribute | Default | Effect |
 |---|---|---|
@@ -152,6 +205,8 @@ With `cbFollowSavedCount`, the badge always shows the same count as the launcher
 | `cbDotOnly` | false | A small dot without a number |
 | `cbHideWhenZero` | true | Takes no space while the count is 0 |
 | `cbFollowSavedCount` | false | Follows the saved count |
+
+</details>
 
 ## Compose
 
@@ -168,9 +223,35 @@ fun InboxIcon() {
 }
 ```
 
-`rememberBadgeState()` follows the saved count wherever it changes, and its `setCount`, `increment`, `decrement` and `clear` functions also update the launcher. `CountBadge` works without it for counts that belong only to your app.
+`rememberBadgeState()` follows the saved count wherever it changes. Its `setCount`, `increment`, `decrement` and `clear` functions also update the launcher. `CountBadge` works without it for counts that belong only to your app.
 
-## Support another launcher
+<details>
+<summary><b>CountBadge parameters</b></summary>
+
+<br>
+
+| Parameter | Default | Effect |
+|---|---|---|
+| `maxCount` | 99 | Higher counts show as "99+" |
+| `dotOnly` | false | A small dot without a number |
+| `hideWhenZero` | true | Shows nothing while the count is 0 |
+| `containerColor`, `contentColor` | red, white | Colours |
+| `textStyle` | 11sp, bold | Text style |
+
+</details>
+
+## Good to know
+
+- **Badge setting:** some phones, such as realme, turn off "App icon badges" for new apps. The user has to turn it on in the app's notification settings.
+- **Backup:** Android can copy the saved count to a new phone. To prevent that, exclude the preferences file `io.github.vivekkumar9798.badge.xml` from backup, as the sample does.
+- **Before the first unlock:** after a restart, the count cannot be read until the user unlocks the phone. Updates return `Failed` and `getCount` returns 0.
+- **Several processes:** update the count from one process only.
+- **Permissions:** `badge-core` adds launcher-specific permissions to your manifest. The user never sees a prompt for them. Remove any you do not want with `tools:node="remove"`.
+
+<details>
+<summary><b>Support another launcher</b></summary>
+
+<br>
 
 ```kotlin
 class MyLauncherBadgeProvider : BadgeProvider {
@@ -192,30 +273,32 @@ BadgeManager.registerProvider(MyLauncherBadgeProvider())
 
 Register it in `Application.onCreate`, before the first update. Your providers are tried before the built-in ones. If yours uses a content provider, add its authority to `<queries>` in your manifest.
 
-## Good to know
+</details>
 
-- **Badge setting:** some phones, such as realme, turn off "App icon badges" for new apps. The user has to turn it on in the app's notification settings.
-- **Backup:** Android can copy the saved count to a new phone. To prevent that, exclude the preferences file `io.github.vivekkumar9798.badge.xml` from backup, as the sample does.
-- **Before the first unlock:** after a restart, the count cannot be read until the user unlocks the phone. Updates return `Failed` and `getCount` returns 0.
-- **Several processes:** update the count from one process only.
-- **Permissions:** `badge-core` adds launcher-specific permissions to your manifest. The user never sees a prompt for them. Remove any you do not want with `tools:node="remove"`.
+<details>
+<summary><b>Build, test and publish</b></summary>
 
-## Build and test
+<br>
 
 ```bash
 ./gradlew build
 ./gradlew connectedDebugAndroidTest
+./gradlew publishToMavenLocal
 ```
 
-The `app` module is a sample with an XML screen and a Compose screen that share one count. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised.
+The `app` module is the sample shown above. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised.
 
-## Publish a version
+To publish a version:
 
 1. Set `LIBRARY_VERSION` in `gradle.properties`.
 2. Push the commit and a Git tag with the same version, for example `1.0.0`.
-3. Open the project on [jitpack.io](https://jitpack.io) and request that version.
+3. Open the project on [jitpack.io](https://jitpack.io/#vivekkumar9798/VRShortcutBadger) and request that version.
 
-To try it locally first, run `./gradlew publishToMavenLocal`.
+</details>
+
+## Contributing
+
+Tried it on a phone that is not listed as tested? [Open an issue](https://github.com/vivekkumar9798/VRShortcutBadger/issues) with the phone model, Android version, launcher and the `BadgeResult` you got. It helps everyone who uses that phone.
 
 ## License
 
