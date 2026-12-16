@@ -39,13 +39,11 @@
         android:id="@+id/iconBadge"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
+        android:translationX="8dp"
+        android:translationY="-8dp"
         app:cbFollowSavedCount="true"
         app:cbTextSize="16sp"
-        app:layout_constraintBottom_toTopOf="@id/appIcon"
         app:layout_constraintEnd_toEndOf="@id/appIcon"
-        app:layout_constraintStart_toEndOf="@id/appIcon"
         app:layout_constraintTop_toTopOf="@id/appIcon" />
 
     <com.google.android.material.textview.MaterialTextView

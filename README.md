@@ -8,6 +8,8 @@ Unread counts for Android: on the launcher icon, in XML layouts and in Jetpack C
 | `badge-xml` | `BadgeView`: a count badge for ConstraintLayout | `badge-core` |
 | `badge-compose` | `CountBadge` and `rememberBadgeState()` | `badge-core`, Compose Foundation |
 
+<p align="center"><img src="docs/screenshots/demo.gif" width="280" alt="Changing the count in the XML sample, sending a notification, then seeing the same count in the Compose sample" /></p>
+
 | XML | Compose | Dark theme |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/xml.png" width="220" alt="XML sample with a count of 3 on the app icon" /> | <img src="docs/screenshots/compose.png" width="220" alt="Compose sample showing the same count" /> | <img src="docs/screenshots/dark.png" width="220" alt="Compose sample in the dark theme" /> |

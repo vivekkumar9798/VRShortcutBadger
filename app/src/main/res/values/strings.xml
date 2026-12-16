@@ -15,7 +15,7 @@
     <string name="launcher_notification_only">%1$s shows badges from notifications.</string>
     <string name="launcher_unsupported">%1$s has no known way to show a badge.</string>
     <string name="launcher_missing">No default home app is selected.</string>
-    <string name="result_none">Change the count, then check the icon on your home screen.</string>
+    <string name="result_none">Change the count, then check the app icon.</string>
     <string name="result_applied">The launcher accepted the count.</string>
     <string name="result_sent">Count sent. This launcher does not confirm it, so check the icon.</string>
     <string name="result_notification_only">Send a notification to show this count on the icon.</string>

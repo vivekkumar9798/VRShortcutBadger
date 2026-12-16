@@ -36,6 +36,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="@color/home_background"
+                android:clipToPadding="false"
                 android:paddingTop="32dp"
                 android:paddingBottom="28dp"
                 app:layout_constraintEnd_toEndOf="parent"
