@@ -146,11 +146,23 @@ val notification = NotificationCompat.Builder(context, channelId)
     .setContentTitle("New message")
     .build()
 
-notificationManager.notify(1, BadgeManager.applyToNotification(context, notification))
+if (
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+    PackageManager.PERMISSION_GRANTED
+) {
+    NotificationManagerCompat.from(context)
+        .notify(1, BadgeManager.applyToNotification(context, notification))
+}
 ```
 
 - The channel must allow badges: `setShowBadge(true)`.
-- Android 13 and newer need the `POST_NOTIFICATIONS` permission.
+- Android 13 and newer need the `POST_NOTIFICATIONS` permission. Add it to your manifest and ask the user for it before you post:
+
+  ```xml
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  ```
+
 - Launchers add up the numbers of all your notifications, so put the total on only one of them.
 - Some launchers, including Pixel, show a dot instead of a number.
 

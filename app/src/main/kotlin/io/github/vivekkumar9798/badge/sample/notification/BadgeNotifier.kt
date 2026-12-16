@@ -1,7 +1,6 @@
 package io.github.vivekkumar9798.badge.sample.notification
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -33,11 +32,15 @@ class BadgeNotifier(private val context: Context) {
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
 
-    @SuppressLint("MissingPermission")
     fun postCurrentCount(): NotificationOutcome {
-        if (needsPermission() || !notifications.areNotificationsEnabled()) {
+        if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
             return NotificationOutcome.BLOCKED
         }
+        if (!notifications.areNotificationsEnabled()) return NotificationOutcome.BLOCKED
         val count = BadgeManager.getCount(context)
         if (count == 0) {
             notifications.cancel(NOTIFICATION_ID)
