@@ -7,7 +7,7 @@ The home app is looked up on every update, so a change of launcher is noticed.
 | Samsung | `samsung` | Broadcast, or content provider | Content provider only |
 | Huawei | `huawei` | Content provider | Yes |
 | Honor | `honor` | Content provider | Yes |
-| OPPO, realme, OnePlus | `oppo` | Content provider | Yes |
+| OPPO, realme, OnePlus | `oppo` | Content provider | Only for some apps, see below |
 | vivo | `vivo` | Broadcast | No |
 | Sony | `sony` | Content provider, or broadcast | Content provider only |
 | ASUS | `asus` | Broadcast | No |
@@ -21,7 +21,17 @@ The home app is looked up on every update, so a change of launcher is noticed.
 | EverythingMe | `everythingme` | Content provider | Yes |
 | KISS, LaunchTime, LG, and any launcher that declares a receiver for `android.intent.action.BADGE_COUNT_UPDATE` | `standard` | Broadcast | No |
 
-A content provider that gives no answer is reported as `Sent`, not `Applied`.
+A content provider that gives no answer is reported as `Sent`, not `Applied`. The `oppo` provider reports `NotificationOnly` instead, for the reason below.
+
+## OPPO, realme and OnePlus
+
+Tested on a realme RMX3943 with Android 16:
+
+- A count sent directly was ignored without an error, and no badge appeared.
+- The count on a notification appeared as a number on the icon, and went away with the notification.
+- "App icon badges" was off for the newly installed app. Until the user turns it on in Settings, under the app's notifications, no badge appears.
+
+OPPO and OnePlus phones use the same service, but have not been tested.
 
 ## Notifications only
 
@@ -29,4 +39,4 @@ Pixel Launcher, AOSP Launcher3, Xiaomi, Samsung versions without a badge service
 
 ## How far this is tested
 
-Unit tests check the exact message for every provider against a simulated launcher. The broadcast and content provider paths were also run between separate apps on an Android 16 emulator. Manufacturer launchers themselves have not been tested on real devices, and a manufacturer can limit badges to approved apps. Check the phones that matter to you.
+Unit tests check the exact message for every provider against a simulated launcher. The broadcast and content provider paths were also run between separate apps on an Android 16 emulator. The only manufacturer launcher tested on a real phone is realme's. A manufacturer can limit badges to approved apps. Check the phones that matter to you.

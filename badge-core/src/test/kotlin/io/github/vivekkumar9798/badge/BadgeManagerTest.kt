@@ -185,6 +185,14 @@ class BadgeManagerTest {
     }
 
     @Test
+    fun oppoFamilyWithoutConfirmationAsksForANotification() {
+        ReflectionHelpers.setStaticField(android.os.Build::class.java, "MANUFACTURER", "realme")
+        launcher.addProvider("com.android.badge", RecordingContentProvider(accepts = false))
+        launcher.setHome("com.android.launcher")
+        assertEquals(BadgeResult.NotificationOnly("com.android.launcher"), BadgeManager.setCount(app, 1))
+    }
+
+    @Test
     fun customProviderWinsOverBuiltIn() {
         val override = RecordingBadgeProvider(setOf("com.asus.launcher"))
         launcher.setHome("com.asus.launcher")

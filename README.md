@@ -87,11 +87,11 @@ BadgeManager.setCountAsync(context, 5) { result ->
 |---|---|
 | `Applied` | The launcher accepted the count |
 | `Sent` | The count was sent, but this launcher does not confirm it |
-| `NotificationOnly` | This launcher only shows badges for notifications |
+| `NotificationOnly` | This launcher shows your badge only through a notification |
 | `Unsupported` | No launcher icon, no default home app, or an unknown launcher |
 | `Failed` | The launcher or the device returned an error, which is in `cause` |
 
-`BadgeManager.checkSupport(context)` tells you what to expect without changing the badge.
+`BadgeManager.checkSupport(context)` tells you what to expect without changing the badge. Some launchers ignore counts from apps they have not approved, which only shows in the result of an update.
 
 ### Count on a notification
 
@@ -188,6 +188,7 @@ Register it in `Application.onCreate`, before the first update. Your providers a
 
 ## Good to know
 
+- **Badge setting:** some phones, such as realme, turn off "App icon badges" for new apps. The user has to turn it on in the app's notification settings.
 - **Backup:** Android can copy the saved count to a new phone. To prevent that, exclude the preferences file `io.github.vivekkumar9798.badge.xml` from backup, as the sample does.
 - **Before the first unlock:** after a restart, the count cannot be read until the user unlocks the phone. Updates return `Failed` and `getCount` returns 0.
 - **Several processes:** update the count from one process only.
