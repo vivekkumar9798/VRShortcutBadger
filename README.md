@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://jitpack.io/#vivekkumar9798/VRShortcutBadger"><img src="https://jitpack.io/v/vivekkumar9798/VRShortcutBadger.svg" alt="Latest version on JitPack" /></a>
+  <a href="https://github.com/vivekkumar9798/VRShortcutBadger/actions/workflows/ci.yml"><img src="https://github.com/vivekkumar9798/VRShortcutBadger/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/Android-7%2B-0B5A60" alt="Android 7 and newer" />
   <img src="https://img.shields.io/badge/Kotlin-2.1%2B-0B5A60" alt="Kotlin 2.1 and newer" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-0B5A60" alt="Apache 2.0 license" /></a>
@@ -336,6 +337,8 @@ Register it in `Application.onCreate`, before the first update. Your providers a
 ./gradlew connectedDebugAndroidTest
 ./gradlew publishToMavenLocal
 ```
+
+GitHub Actions runs the same checks on every pull request and on `main`: the build, unit tests and lint, then device tests on Android 7 and Android 16. It also opens the optimised release app, to catch crashes that a debug build does not show.
 
 The `app` module is the sample shown above. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised.
 
